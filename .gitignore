@@ -1,0 +1,20 @@
+# Avhengigheter
+node_modules/
+
+# Bygg og Astro-cache
+dist/
+.astro/
+
+# Miljøvariabler
+.env
+.env.*
+!.env.example
+
+# Logger
+npm-debug.log*
+
+# OS og editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

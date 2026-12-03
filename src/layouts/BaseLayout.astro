@@ -1,0 +1,32 @@
+---
+import { SITE } from '../config/site';
+import { buildPageTitle } from '../lib/seo';
+import '../styles/global.css';
+
+interface Props {
+  /** Sidenavnet, for eksempel «Pris». Utelates på forsiden. */
+  title?: string;
+  /** Egen beskrivelse for siden. Faller tilbake på SITE.description. */
+  description?: string;
+}
+
+const { title, description = SITE.description } = Astro.props;
+const fullTitle = buildPageTitle(title);
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang={SITE.locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

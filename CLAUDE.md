@@ -9,10 +9,11 @@ Hoppin fyller vikarbehov i norsk grunnskole automatisk. Selve appen ligger i
 `../hoppin`. Nettsiden selger tjenesten: forsiden forteller hva produktet gjør,
 viser en kundehistorie og ender i «Book en demo» eller «Snakk med en ekspert».
 
-Tonen er leken og litt humoristisk, særlig i menyen:
-«Produktet (hvordan funker det egentlig?)», «Hvordan setter vi i gang?»,
-«Er dette dyrt da?», «Hvem står bak?». Sidetitler og URL-er er likevel klare og
-nøkterne, fordi Google og innkjøpere i kommunene leser dem.
+Tonen er leken og litt humoristisk. Menyen har korte ord (Produktet, Kom i gang,
+Pris, Om oss), og humoren bor i overskriften på hver side: «Hvordan funker det
+egentlig?», «Hvordan setter vi i gang?», «Er dette dyrt da?», «Hvem står bak?».
+URL-er og fanetitler er nøkterne, fordi Google og innkjøpere i kommunene leser dem.
+Menyvalgene ligger i `src/config/navigation.ts` (decisions/0002).
 
 ## Arbeidsmåte (viktig)
 

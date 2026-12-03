@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { findNavItem } from '../config/navigation';
+
+const page = findNavItem('/om-oss');
+---
+
+<BaseLayout title={page.label}>
+  <div class="page">
+    <h1>{page.heading}</h1>
+    <p>Innholdet kommer i steg 4.</p>
+  </div>
+</BaseLayout>

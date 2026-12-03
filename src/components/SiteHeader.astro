@@ -1,0 +1,241 @@
+---
+import { SITE } from '../config/site';
+import { NAV_CTA, NAV_ITEMS } from '../config/navigation';
+import { isActivePath } from '../lib/navigation';
+
+const currentPath = Astro.url.pathname;
+const currentIf = (href: string) => (isActivePath(currentPath, href) ? 'page' : undefined);
+---
+
+<a class="skip-link" href="#innhold">Hopp til innhold</a>
+
+<header class="site-header" data-site-header>
+  <div class="site-header__inner">
+    <a href="/" class="site-header__logo" aria-current={currentIf('/')}>{SITE.name}</a>
+
+    <!-- Skjult til skriptet har kjørt. Uten JavaScript vises menyen alltid. -->
+    <button
+      type="button"
+      class="site-header__toggle"
+      aria-expanded="false"
+      aria-controls="hovedmeny"
+      data-menu-toggle
+      hidden
+    >
+      <span class="site-header__toggle-icon" aria-hidden="true"></span>
+      Meny
+    </button>
+
+    <nav id="hovedmeny" class="site-nav" aria-label="Hovedmeny">
+      <ul class="site-nav__list">
+        {
+          NAV_ITEMS.map((item) => (
+            <li>
+              <a href={item.href} class="site-nav__link" aria-current={currentIf(item.href)}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a href={NAV_CTA.href} class="button button--primary" aria-current={currentIf(NAV_CTA.href)}>
+        {NAV_CTA.label}
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const toggle = header?.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+
+  if (header && toggle) {
+    const setOpen = (open: boolean) => {
+      header.dataset.menu = open ? 'open' : 'closed';
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+
+    // Skriptet kjører: vis knappen og lukk menyen på mobil.
+    toggle.hidden = false;
+    setOpen(false);
+
+    toggle.addEventListener('click', () => {
+      setOpen(header.dataset.menu !== 'open');
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && header.dataset.menu === 'open') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    // Lukk menyen hvis vinduet blir bredt nok til desktopmenyen.
+    window.matchMedia('(min-width: 52rem)').addEventListener('change', () => setOpen(false));
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .site-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    max-width: var(--content-width);
+    min-height: 4rem;
+    margin-inline: auto;
+    padding: var(--space-2) var(--page-margin);
+  }
+
+  .site-header__logo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 1.375rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  /* Mobilknappen */
+  .site-header__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    padding: 0 var(--space-3);
+    font-weight: 600;
+    color: var(--color-ink);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+  }
+
+  .site-header__toggle[hidden] {
+    display: none;
+  }
+
+  /* Tre streker som blir til et kryss når menyen er åpen */
+  .site-header__toggle-icon,
+  .site-header__toggle-icon::before,
+  .site-header__toggle-icon::after {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+    transition: transform 150ms ease;
+  }
+
+  .site-header__toggle-icon {
+    position: relative;
+  }
+
+  .site-header__toggle-icon::before,
+  .site-header__toggle-icon::after {
+    content: '';
+    position: absolute;
+    left: 0;
+  }
+
+  .site-header__toggle-icon::before {
+    top: -6px;
+  }
+
+  .site-header__toggle-icon::after {
+    top: 6px;
+  }
+
+  [aria-expanded='true'] .site-header__toggle-icon {
+    background: transparent;
+  }
+
+  [aria-expanded='true'] .site-header__toggle-icon::before {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  [aria-expanded='true'] .site-header__toggle-icon::after {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  /* Menyen, mobil først: under logoen i full bredde */
+  .site-nav {
+    display: flex;
+    flex-direction: column;
+    flex-basis: 100%;
+    gap: var(--space-3);
+    padding-block: var(--space-2) var(--space-3);
+  }
+
+  .site-header[data-menu='closed'] .site-nav {
+    display: none;
+  }
+
+  .site-nav__list {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-nav__link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--space-3);
+    font-weight: 600;
+    color: var(--color-ink-secondary);
+    text-decoration: none;
+    border-radius: var(--radius-input);
+  }
+
+  .site-nav__link:hover {
+    color: var(--color-ink);
+    background: var(--color-primary-soft);
+  }
+
+  /* Aktiv side: farge og understrek, ikke bare farge (WCAG) */
+  .site-nav__link[aria-current='page'] {
+    color: var(--color-primary-pressed);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
+  /* Desktop: menyen på linje til høyre */
+  @media (min-width: 52rem) {
+    .site-header__toggle {
+      display: none;
+    }
+
+    .site-header__toggle[hidden] {
+      display: none;
+    }
+
+    .site-nav,
+    .site-header[data-menu='closed'] .site-nav {
+      display: flex;
+      flex-direction: row;
+      flex-basis: auto;
+      align-items: center;
+      gap: var(--space-4);
+      padding: 0;
+    }
+
+    .site-nav__list {
+      flex-direction: row;
+      gap: var(--space-1);
+    }
+  }
+</style>

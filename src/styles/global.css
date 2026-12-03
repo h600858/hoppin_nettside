@@ -1,9 +1,49 @@
 /*
  * Globale stiler.
- * Steg 1: bare en enkel reset.
- * Steg 5: fargetokens, Figtree og avstander fra appens designsystem
- *         (hoppin/docs/design/design-system.md) legges inn som CSS-variabler i :root.
+ * Verdiene under er hentet fra appens designsystem
+ * (hoppin/docs/design/design-system.md). Steg 5 legger til resten:
+ * Figtree lokalt, typografiskala og flere farger.
  */
+
+:root {
+  /* Farger */
+  --color-bg: #f3f9f5;
+  --color-surface: #ffffff;
+  --color-border: #dde7e1;
+  --color-ink: #16271f;
+  --color-ink-secondary: #3e4b46;
+  --color-ink-muted: #56635e;
+  --color-primary: #2d7d5a;
+  --color-primary-pressed: #1f5c41;
+  --color-primary-soft: #e6f3ea;
+
+  /* Avstand: 4, 8, 12, 16, 20, 24, 28, 36 */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-9: 2.25rem;
+
+  /* Form */
+  --radius-input: 12px;
+  --radius-card: 16px;
+  --radius-pill: 99px;
+
+  /* Layout */
+  --content-width: 72rem;
+  --page-margin: var(--space-4);
+}
+
+@media (min-width: 52rem) {
+  :root {
+    --page-margin: var(--space-9);
+  }
+}
+
+/* Reset */
 
 *,
 *::before,
@@ -24,6 +64,8 @@ body {
   min-height: 100vh;
   line-height: 1.5;
   font-family: system-ui, sans-serif;
+  color: var(--color-ink);
+  background: var(--color-bg);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -52,6 +94,43 @@ p {
   text-wrap: pretty;
 }
 
+/* Tilgjengelighet */
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  font-weight: 600;
+  color: var(--color-surface);
+  background: var(--color-ink);
+  border-radius: var(--radius-input);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -60,4 +139,35 @@ p {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Felles byggeklosser */
+
+.page {
+  max-width: var(--content-width);
+  margin-inline: auto;
+  padding: var(--space-9) var(--page-margin);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.button--primary {
+  color: var(--color-surface);
+  background: var(--color-primary);
+}
+
+.button--primary:hover,
+.button--primary[aria-current='page'] {
+  background: var(--color-primary-pressed);
 }

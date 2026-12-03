@@ -8,4 +8,6 @@ export const SITE = {
   url: 'http://localhost:4321',
   description: 'Hoppin finner vikar automatisk når en lærer melder fravær.',
   locale: 'nb',
+  /** Vises i bunnteksten. Tom streng skjuler den til adressen er bestemt. */
+  contactEmail: '',
 } as const;

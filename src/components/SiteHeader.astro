@@ -1,6 +1,7 @@
 ---
 import { SITE } from '../config/site';
 import { NAV_CTA, NAV_ITEMS } from '../config/navigation';
+import { buildBookingUrl } from '../lib/booking';
 import { isActivePath } from '../lib/navigation';
 
 const currentPath = Astro.url.pathname;
@@ -38,7 +39,11 @@ const currentIf = (href: string) => (isActivePath(currentPath, href) ? 'page' : 
           ))
         }
       </ul>
-      <a href={NAV_CTA.href} class="button button--primary" aria-current={currentIf(NAV_CTA.href)}>
+      <a
+        href={buildBookingUrl('demo', 'header')}
+        class="button button--primary"
+        aria-current={currentIf(NAV_CTA.href)}
+      >
         {NAV_CTA.label}
       </a>
     </nav>

@@ -39,6 +39,9 @@ Menyvalgene ligger i `src/config/navigation.ts` (decisions/0002).
    Fonter ligger lokalt i prosjektet.
 7. Bare norsk nå, men strukturen tåler `/en/` senere (se decisions/0001).
 8. Ingen nye pakker uten at eieren har godkjent dem.
+9. Oppdiktede sitater, navn eller tall publiseres aldri. Plassholdere har
+   `published: false` og vises bare lokalt (decisions/0003).
+10. Tekster ligger som data i `src/content/`, ikke i komponentene.
 
 ## Pakker (godkjent)
 

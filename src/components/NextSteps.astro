@@ -1,0 +1,91 @@
+---
+import { nextSteps } from '../content/forside';
+import { buildBookingUrl } from '../lib/booking';
+---
+
+<section class="next" aria-labelledby="next-heading">
+  <div class="next__inner">
+    <h2 id="next-heading" class="section-heading">{nextSteps.heading}</h2>
+    <p class="next__lead">{nextSteps.lead}</p>
+
+    <ul class="next__cards">
+      {
+        nextSteps.cards.map((card) => (
+          <li class="next__card">
+            <h3 class="next__card-title">{card.title}</h3>
+            <p class="next__card-text">{card.text}</p>
+            <a
+              href={buildBookingUrl(card.intent, 'forside')}
+              class:list={[
+                'button',
+                card.intent === 'demo' ? 'button--primary' : 'button--secondary',
+              ]}
+            >
+              {card.buttonLabel}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .next {
+    padding-block: var(--space-section);
+  }
+
+  .next__inner {
+    max-width: var(--content-width);
+    margin-inline: auto;
+    padding-inline: var(--page-margin);
+    text-align: center;
+  }
+
+  .next__lead {
+    margin-top: var(--space-3);
+    font-size: 1.125rem;
+    color: var(--color-ink-secondary);
+  }
+
+  .next__cards {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 52rem;
+    margin: var(--space-9) auto 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+  }
+
+  .next__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-7);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+  }
+
+  .next__card-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .next__card-text {
+    flex-grow: 1;
+    color: var(--color-ink-secondary);
+  }
+
+  .next__card .button {
+    align-self: flex-start;
+    margin-top: var(--space-2);
+  }
+
+  @media (min-width: 40rem) {
+    .next__cards {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

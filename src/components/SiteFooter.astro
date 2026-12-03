@@ -1,0 +1,71 @@
+---
+import { SITE } from '../config/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p class="site-footer__name">{SITE.name}</p>
+
+    <ul class="site-footer__links">
+      {
+        SITE.contactEmail && (
+          <li>
+            <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>
+          </li>
+        )
+      }
+      <li>
+        <a href="/personvern">Personvern</a>
+      </li>
+    </ul>
+
+    <p class="site-footer__legal">© {year} {SITE.name}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .site-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-6);
+    max-width: var(--content-width);
+    margin-inline: auto;
+    padding: var(--space-7) var(--page-margin);
+  }
+
+  .site-footer__name {
+    font-weight: 800;
+  }
+
+  .site-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-footer__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-ink-secondary);
+  }
+
+  .site-footer__links a:hover {
+    color: var(--color-ink);
+  }
+
+  .site-footer__legal {
+    color: var(--color-ink-muted);
+  }
+</style>

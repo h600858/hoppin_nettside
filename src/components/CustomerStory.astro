@@ -1,0 +1,150 @@
+---
+import { customerStory as story } from '../content/forside';
+import { getInitials } from '../lib/initials';
+
+// Upubliserte historier vises bare lokalt, aldri i bygget (se content/forside.ts).
+const visible = story.published || import.meta.env.DEV;
+---
+
+{
+  visible && (
+    <section class="story" aria-labelledby="story-heading">
+      <div class="story__inner">
+        <p class="eyebrow" id="story-heading">
+          {story.eyebrow}
+        </p>
+
+        {!story.published && (
+          <p class="placeholder-badge">Plassholder, vises bare lokalt</p>
+        )}
+
+        <figure class="story__card">
+          <blockquote class="story__quote">
+            <p>«{story.quote}»</p>
+          </blockquote>
+          <figcaption class="story__person">
+            <span class="avatar" aria-hidden="true">
+              {getInitials(story.name)}
+            </span>
+            <span>
+              <span class="story__name">{story.name}</span>
+              <span class="story__role">
+                {story.role}, {story.school}
+              </span>
+            </span>
+          </figcaption>
+        </figure>
+
+        <dl class="story__stats">
+          {story.stats.map((stat) => (
+            <div class="story__stat">
+              <dt class="story__stat-label">{stat.label}</dt>
+              <dd class="story__stat-value">{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .story {
+    padding-block: var(--space-section);
+    background: var(--color-surface);
+    border-block: 1px solid var(--color-border);
+  }
+
+  .story__inner {
+    max-width: var(--content-width);
+    margin-inline: auto;
+    padding-inline: var(--page-margin);
+  }
+
+  .placeholder-badge {
+    display: inline-block;
+    margin-top: var(--space-3);
+    padding: var(--space-1) var(--space-2);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--color-help);
+    background: var(--color-help-soft);
+    border: 1px solid var(--color-help-border);
+    border-radius: 6px;
+  }
+
+  .story__card {
+    margin-top: var(--space-5);
+  }
+
+  .story__quote {
+    max-width: 48rem;
+    font-size: clamp(1.375rem, 2vw + 0.75rem, 2rem);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  .story__person {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+
+  .avatar {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 3rem;
+    height: 3rem;
+    font-weight: 700;
+    color: var(--color-primary-pressed);
+    background: var(--color-primary-soft);
+    border-radius: 50%;
+  }
+
+  .story__name {
+    display: block;
+    font-weight: 700;
+  }
+
+  .story__role {
+    display: block;
+    color: var(--color-ink-muted);
+  }
+
+  .story__stats {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: var(--space-9);
+  }
+
+  /* Tallet står øverst visuelt, men etiketten kommer først for skjermlesere */
+  .story__stat {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--space-1);
+    padding: var(--space-5);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+  }
+
+  .story__stat-value {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--color-primary-pressed);
+  }
+
+  .story__stat-label {
+    color: var(--color-ink-secondary);
+  }
+
+  @media (min-width: 52rem) {
+    .story__stats {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

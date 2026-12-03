@@ -1,12 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE } from '../config/site';
+import CustomerStory from '../components/CustomerStory.astro';
+import Hero from '../components/Hero.astro';
+import NextSteps from '../components/NextSteps.astro';
 ---
 
 <BaseLayout>
-  <div class="page">
-    <h1>{SITE.name}</h1>
-    <p>{SITE.description}</p>
-    <p>Nettsiden er under bygging.</p>
-  </div>
+  <Hero />
+  <CustomerStory />
+  <NextSteps />
 </BaseLayout>
